@@ -4,13 +4,13 @@ default: &default
   encoding: unicode
   host: localhost
   port: 5432
-  username: student_mngmt
-  password: student_mngmt_dev_password
+  username: <%= ENV.fetch("POSTGRES_USER", "my_app_user")  %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "change_this_local_password") %>
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
 development:
   <<: *default
-  database: student_mngmt_development
+  database: <%= ENV.fetch("POSTGRES_DB", "my_app_development") %>
 
 test:
   <<: *default

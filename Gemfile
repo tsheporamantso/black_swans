@@ -79,3 +79,5 @@ gem "rspec-rails"
 gem "factory_bot_rails", "~> 6.5"
 gem "shoulda-matchers", "~> 8.0"
 gem "rails-controller-testing"
+
+gem "dotenv-rails", "~> 3.2"
