@@ -27,14 +27,22 @@ RSpec.describe Student, type: :model do
     it { should validate_presence_of(:first_name) }
     it { should validate_presence_of(:last_name) }
     it { should validate_presence_of(:email) }
-    it { should validate_uniqueness_of(:email) }
     it { should validate_length_of(:first_name).is_at_least(2) }
     it { should validate_length_of(:first_name).is_at_most(50) }
     it { should validate_length_of(:last_name).is_at_least(2) }
     it { should allow_value("Tshepo").for(:first_name) }
     it { should_not allow_value("John@Doe").for(:last_name) }
-    
+
+    it "validates email uniqueness" do
+      create(:student, email: "student@example.com")
+
+      duplicate_student = build(:student, email: "student@example.com")
+
+      expect(duplicate_student).not_to be_valid
+      expect(duplicate_student.errors[:email]).to include("has already been taken")
+    end
   end
+  
  context "associations" do
     it { should have_many(:enrollments).dependent(:destroy) }
     it { should have_many(:courses).through(:enrollments) }

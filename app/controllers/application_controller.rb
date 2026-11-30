@@ -8,7 +8,11 @@ class ApplicationController < ActionController::Base
   protected
 
   def after_sign_in_path_for(resource)
-    students_path
+    if resource.is_a?(Student)
+      root_path
+    else
+      students_path
+    end
   end
 
 end

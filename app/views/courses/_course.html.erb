@@ -1,10 +1,66 @@
-<div id="<%= dom_id course %>" class="w-full sm:w-auto my-5 space-y-5">
-  <div>
-    <strong class="block font-medium mb-1">Name:</strong>
-    <%= course.name %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Description:</strong>
-    <%= course.description %>
+
+<div id="<%= dom_id course %>" class="w-full">
+  <div class="flex flex-col sm:flex-row bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden sm:min-h-56">
+
+    <%# Course image %>
+    <div class="relative w-full h-56 sm:w-1/3 sm:h-auto shrink-0">
+      <% if course.course_image.attached? %>
+        <%= image_tag course.course_image,
+          class: "absolute inset-0 w-full h-full object-cover"
+        %>
+      <% else %>
+        <div class="absolute inset-0 bg-indigo-100 flex items-center justify-center">
+          <span class="text-indigo-500 text-lg font-medium">
+            No course image available
+          </span>
+        </div>
+      <% end %>
+    </div>
+
+    <%# Course information %>
+    <div class="flex-1 p-6 sm:p-7 flex flex-col justify-between">
+
+      <div class="space-y-3">
+
+        <%# Availability badge %>
+        <span class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Available for enrolment
+        </span>
+
+        <h2 class="text-2xl font-bold text-gray-900">
+          <%= course.name %>
+        </h2>
+
+        <p class="text-gray-600 leading-relaxed">
+          <%= course.description %>
+        </p>
+
+      </div>
+
+      <div class="flex items-center justify-between border-t mt-6  border-gray-200 pt-4">
+
+        <div>
+          <p class="text-sm text-gray-500">Tution Fee </p>
+          <p class="text-xl font-bold text-emerald-700"><%= number_to_currency(course.tuition_fee, unit: "R", precision: 2, delimiter: ",", separator: "." ) %></p>
+        </div>
+
+        <span class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-em">One-Time Payment</span>
+
+      </div>
+
+      <%# Enrolment CTA - payment integration comes later %>
+      <div class="mt-6 pt-4 border-gray-200">
+        <button
+          type="button"
+          disabled
+          class="w-full rounded-lg px-6 py-3 bg-emerald-600 text-white font-semibold opacity-70 cursor-not-allowed"
+        >
+          Enrol now →
+        </button>
+      </div>
+
+    </div>
   </div>
 </div>
+

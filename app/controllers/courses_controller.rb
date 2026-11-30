@@ -86,6 +86,6 @@ class CoursesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def course_params
-      params.expect(course: [ :name, :description ])
+      params.expect(course: [ :name, :description, :course_image, :tuition_fee])
     end
 end

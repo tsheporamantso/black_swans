@@ -29,6 +29,9 @@ class StudentsController < ApplicationController
 
   def create
     @student = Student.new(student_params)
+    @student.password = Devise.friendly_token(32)
+    @student.password_confirmation = @student.password
+
     if @student.save
       flash[:notice] = "Student created successfully."
       redirect_to students_path
