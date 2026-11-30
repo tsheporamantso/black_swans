@@ -2,6 +2,7 @@ class Course < ApplicationRecord
   
   has_many :enrollments, dependent: :destroy
   has_many :students, through: :enrollments
+  has_one_attachment :course_image
 
   validates :name, :description, presence: :true
   validates :name, length: { minimum: 5}
